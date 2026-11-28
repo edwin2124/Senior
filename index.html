@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d19">
+    <title>The Hogwarts Birthday Chronicles</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="owl-intro.css">
+</head>
+<body>
+
+<nav class="wizard-nav" aria-label="Main navigation">
+    <a href="#" class="nav-logo" aria-label="Home">H</a>
+    <div class="nav-links">
+        <button class="nav-link active" data-page="home">Home</button>
+        <button class="nav-link" data-page="memories">Memories</button>
+        <button class="nav-link" data-page="about">About Her</button>
+        <button class="nav-link" data-page="birthday">Birthday ✨</button>
+    </div>
+    <div class="nav-controls">
+        <button class="nav-icon" id="musicButton" aria-label="Play music">♫</button>
+    </div>
+</nav>
+
+<div class="chapter-notice" id="chapterNotice" role="status"></div>
+
+<!-- NIGHT ENVIRONMENT -->
+<div class="sky" id="sky"></div>
+<div class="moon"></div>
+<div class="night-scenery"></div>
+<div class="mist" aria-hidden="true"></div>
+<div class="embers" id="embers" aria-hidden="true"></div>
+<div class="castle-glow"></div>
+
+<!-- CINEMATIC OWL ARRIVAL -->
+<div class="cine-veil" id="cineVeil" aria-hidden="true"></div>
+<div class="owl-stage" id="owlStage" aria-hidden="true">
+    <div class="owl-approach" id="owlApproach">
+        <video id="owlVideo" class="owl" muted playsinline preload="auto">
+            <source src="owl-arrival.webm" type="video/webm">
+        </video>
+        <div class="beak-scroll" id="beakScroll">
+            <i class="sc l"></i><i class="sb"></i><i class="sc r"></i><i class="rb"></i><i class="sl"></i>
+        </div>
+    </div>
+    <div class="cut-flash" id="cutFlash"></div>
+</div>
+<button class="skip-intro" id="skipIntro" type="button">Skip ✦</button>
+
+<main class="welcome-screen arrival-active" id="welcomeScreen">
+
+    <div class="top-label">✦ A SPECIAL DELIVERY FROM THE WIZARDING WORLD ✦</div>
+
+    <div class="heading">
+        <p class="small-title">A MAGICAL STORY BEGINS</p>
+        <h1>The Hogwarts<br><span>Birthday Chronicles</span></h1>
+        <p class="subtitle">An extraordinary story awaits...</p>
+    </div>
+
+    <div class="candles" aria-hidden="true">
+        <span>🕯️</span><span>🕯️</span><span>🕯️</span><span>🕯️</span><span>🕯️</span>
+    </div>
+
+    <section class="invitation" id="invitation">
+        <div class="letter-top">
+            <span class="letter-label">AN INVITATION</span>
+            <div class="seal" id="seal">H</div>
+        </div>
+        <div class="letter-body">
+            <p class="to">To</p>
+            <h2>Dharshini</h2>
+            <div class="gold-line"></div>
+            <p class="letter-message">You are cordially invited to discover something magical.</p>
+            <button id="openLetter" class="magic-button">
+                <span>Open Your Invitation</span>
+                <span class="button-star">✦</span>
+            </button>
+        </div>
+        <div class="letter-corner corner-one"></div>
+        <div class="letter-corner corner-two"></div>
+    </section>
+
+    <p class="footer">A little magic, created just for you <span>✦</span></p>
+    <p class="scroll-hint">MADE WITH A LITTLE MAGIC</p>
+</main>
+
+<!-- LETTER TRANSITION -->
+<section class="next-scene" id="nextScene" aria-hidden="true">
+    <div class="scene-content">
+        <p class="scene-kicker">THE LETTER HAS BEEN OPENED</p>
+        <div class="big-star">✧</div>
+        <h2>Your story<br>begins here.</h2>
+        <p>Every magical journey begins with a single step. Tonight, a little world has been created just for you.</p>
+        <button id="continueButton" class="magic-button">Enter the Magical World <span>→</span></button>
+        <p class="coming-soon">MORE MAGIC AWAITS...</p>
+    </div>
+</section>
+
+<!-- CHAPTER HALL -->
+<section class="world-scene" id="worldScene" aria-hidden="true">
+    <div class="world-heading">
+        <p class="world-kicker">WELCOME TO YOUR LITTLE WIZARDING WORLD</p>
+        <h2>The Chapters<br><span>Await You</span></h2>
+        <p class="world-description">Every little moment holds a story. Choose a chapter and let the memories unfold.</p>
+    </div>
+    <div class="chapter-grid">
+        <button class="chapter-card" data-chapter="memories">
+            <span class="chapter-symbol">✧</span>
+            <span class="chapter-number">CHAPTER I</span>
+            <span class="chapter-title">The Memory Pensieve</span>
+            <span class="chapter-description">A collection of moments, messages and memories.</span>
+            <span class="chapter-enter">OPEN THE ARCHIVE →</span>
+        </button>
+        <button class="chapter-card" data-chapter="about">
+            <span class="chapter-symbol">⚯</span>
+            <span class="chapter-number">CHAPTER II</span>
+            <span class="chapter-title">The Story of Her</span>
+            <span class="chapter-description">A little chapter dedicated to the person being celebrated.</span>
+            <span class="chapter-enter">TURN THE PAGE →</span>
+        </button>
+        <button class="chapter-card" data-chapter="birthday">
+            <span class="chapter-symbol">✦</span>
+            <span class="chapter-number">CHAPTER III</span>
+            <span class="chapter-title">The Birthday Celebration</span>
+            <span class="chapter-description">A magical celebration created especially for her.</span>
+            <span class="chapter-enter">ENTER THE CELEBRATION →</span>
+        </button>
+    </div>
+    <p class="world-footer">MADE WITH CARE, ONE MEMORY AT A TIME ✦</p>
+</section>
+
+<!-- MEMORY PENSIEVE (the 12 cards are built by script.js from the memory list) -->
+<section class="memory-scene" id="memoryScene" aria-hidden="true">
+    <div class="memory-header">
+        <p class="memory-kicker">THE HOGWARTS MEMORY ARCHIVE</p>
+        <h2>The Memory<br><span>Pensieve</span></h2>
+        <p>Some moments may seem small when they happen. But some become memories worth keeping.</p>
+    </div>
+    <div class="memory-intro">
+        <span class="pensieve-symbol">✧</span>
+        <p>Every memory has a story. Select one to discover it.</p>
+    </div>
+    <div class="memory-timeline" id="memoryTimeline"></div>
+    <div class="memory-detail" id="memoryDetail" aria-live="polite">
+        <button id="closeMemory" class="memory-close">✕ Close Memory</button>
+        <p class="detail-date" id="detailDate"></p>
+        <h3 id="detailTitle"></h3>
+        <p id="detailText"></p>
+    </div>
+    <div class="page-actions">
+        <button class="memory-back" id="memoryBack">← Return to the Chapter Hall</button>
+        <button class="magic-button next-page" id="memoryNext">Next Page →</button>
+    </div>
+</section>
+
+<!-- ABOUT HER -->
+<section class="about-scene" id="aboutScene" aria-hidden="true">
+    <div class="about-background-glow"></div>
+    <div class="about-content">
+        <p class="about-kicker">A STORY WRITTEN IN THE STARS</p>
+        <h2 class="about-main-title">The Story<br><span>of Her</span></h2>
+        <div class="about-divider"><span></span>✦<span></span></div>
+        <p class="about-introduction">Every person carries a story of their own. Some chapters are filled with dreams, some with challenges, and some with moments that quietly become unforgettable.</p>
+        <div class="about-storybook">
+            <article class="about-chapter">
+                <span class="about-chapter-number">CHAPTER I</span>
+                <h3>A Dream Worth Chasing</h3>
+                <p>There was a dream she once shared — to become part of Data Patterns. A glimpse into an ambition that mattered to her.</p>
+                <span class="about-decoration">✧</span>
+            </article>
+            <article class="about-chapter">
+                <span class="about-chapter-number">CHAPTER II</span>
+                <h3>A Milestone of Her Own</h3>
+                <p>On 19 November 2026, she shared the news that she had passed the SBI Preliminary examination. A milestone from her own journey, worth remembering.</p>
+                <span class="about-decoration">✧</span>
+            </article>
+        </div>
+        <p class="about-closing">And this is only the beginning of her story...</p>
+        <div class="page-actions">
+            <button class="magic-button" id="aboutBack">← Return to the Chapter Hall</button>
+            <button class="magic-button next-page" id="aboutNext">Next Page →</button>
+        </div>
+    </div>
+</section>
+
+<!-- BIRTHDAY CELEBRATION -->
+<section class="birthday-scene" id="birthdayScene" aria-hidden="true">
+    <div class="birthday-stars"></div>
+    <div class="birthday-dust"></div>
+    <div class="hall-ceiling" aria-hidden="true"></div>
+    <div class="hall-candles" id="hallCandles" aria-hidden="true"></div>
+    <div class="photo-sky" id="photoSky"></div>
+    <div class="birthday-content">
+        <p class="birthday-kicker">A SPECIAL MOMENT IN YOUR STORY</p>
+        <h2 class="birthday-title">The Day<br><span>Belongs to You</span></h2>
+        <p class="birthday-intro">Tonight, the stars shine a little brighter. A little magic has been saved just for you.</p>
+        <div class="birthday-cake-area">
+            <div class="cake-glow"></div>
+            <span class="snitch" id="snitch" aria-label="A golden snitch"><span class="snitch-x"><span class="snitch-y"><span class="snitch-ball"></span></span></span></span>
+            <div class="cake">
+                <div class="cake-candles">
+                    <div class="candle" style="--r:-24deg"><div class="flame"></div></div>
+                    <div class="candle" style="--r:-12deg"><div class="flame"></div></div>
+                    <div class="candle" style="--r:0deg"><div class="flame"></div></div>
+                    <div class="candle" style="--r:12deg"><div class="flame"></div></div>
+                    <div class="candle" style="--r:24deg"><div class="flame"></div></div>
+                </div>
+                <div class="cake-crest">H</div>
+                <div class="cake-top"></div>
+                <div class="cake-middle"></div>
+                <div class="cake-bottom"></div>
+                <div class="cake-plate"></div>
+            </div>
+        </div>
+        <p class="birthday-wish-hint" id="birthdayWishHint">Close your eyes, make a wish, and let the magic begin.</p>
+        <button class="magic-button" id="candleButton">Make a Wish ✨</button>
+        <div class="birthday-message" id="birthdayMessage">
+            <p class="birthday-message-kicker">A LITTLE MESSAGE FOR YOU</p>
+            <h3>Happy Birthday!</h3>
+            <p>May your days be filled with happiness, your dreams find their way into reality, and every new chapter bring something beautiful.</p>
+            <span class="birthday-message-decoration">✦ ✧ ✦</span>
+        </div>
+        <div class="wish-letters" id="wishLetters">
+            <p class="wish-letters-kicker">OWL POST FROM THE WIZARDING WORLD</p>
+            <h3>Wishes Have Arrived</h3>
+            <p class="wish-letters-hint">Five owls have found you. Open each letter to read it.</p>
+            <div class="letter-row" id="letterRow"></div>
+            <p class="wish-progress" id="wishProgress"></p>
+        </div>
+
+        <div class="finale" id="finale">
+            <p class="finale-kicker">THE GREAT HALL IS READY</p>
+            <h3>One Last Surprise</h3>
+            <button class="magic-button" id="galleryButton">✦ Look Back at Your Moments ✦</button>
+            <p class="finale-end" id="finaleEnd">May every wish you made tonight find its way to you.<br>Happy Birthday, Dharshini ✦</p>
+        </div>
+
+        <button class="birthday-back" id="birthdayBack">← Return to the Chapter Hall</button>
+    </div>
+</section>
+
+<div class="wish-modal" id="wishModal" aria-hidden="true">
+    <div class="wish-paper" id="wishPaper" role="dialog" aria-live="polite">
+        <span class="wish-emblem" id="wishEmblem"></span>
+        <p class="wish-from" id="wishFrom"></p>
+        <p class="wish-text" id="wishText"></p>
+        <button class="magic-button" id="wishClose" type="button">Close the Letter</button>
+    </div>
+</div>
+
+<div class="gallery" id="gallery" aria-hidden="true">
+    <img class="gallery-photo" id="galleryPhoto" alt="">
+    <p class="gallery-count" id="galleryCount"></p>
+    <button class="gallery-nav prev" id="galleryPrev" type="button" aria-label="Previous photo">‹</button>
+    <button class="gallery-nav next" id="galleryNext" type="button" aria-label="Next photo">›</button>
+    <button class="gallery-close" id="galleryClose" type="button" aria-label="Close">✕</button>
+</div>
+
+<canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+
+<div class="photo-backdrop" id="photoBackdrop"></div>
+
+<audio id="backgroundMusic" src="https://files.catbox.moe/aaqtd3.mp3" preload="none" loop></audio>
+<audio id="birthdayMusic" src="https://files.catbox.moe/t1qjmb.mp3" preload="auto"></audio>
+
+<script src="script.js"></script>
+<script src="owl-intro.js"></script>
+</body>
+</html>

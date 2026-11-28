@@ -1,0 +1,148 @@
+/* =========================================================
+   OWL ARRIVAL: cinematic intro layer
+   Owns: dark veil, owl stage, scroll in the beak, skip button
+   ========================================================= */
+
+/* 1. Darkness that lifts to reveal the castle */
+.cine-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: .97;
+    background: radial-gradient(ellipse at 50% 62%, #070b14 0%, #010206 72%);
+    transition: opacity 4s ease;
+}
+.cine-veil.lift { opacity: 0; }
+
+/* 2. Stage: same shape as the video (720 x 1280), scaled to fit by JS.
+      Everything inside uses video pixels, so the scroll stays glued to the beak. */
+.owl-stage {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 6;
+    width: 720px;
+    height: 1280px;
+    margin: -640px 0 0 -360px;
+    transform: scale(var(--fit, .5));
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+.owl-stage.on { opacity: 1; }
+
+.owl-approach {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform-origin: 360px 660px;
+    will-change: transform, opacity;
+}
+.owl-approach.depart {
+    transition: opacity 1.5s ease, transform 1.5s ease, filter 1.5s ease;
+    opacity: 0 !important;
+    transform: translateY(-80px) scale(1.08) !important;
+    filter: blur(6px) brightness(1.8);
+}
+
+video.owl {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 720px;
+    height: 1280px;
+    background: transparent;
+    filter: drop-shadow(0 0 22px rgba(230,196,123,.18));
+}
+/* On wide screens the wings reach the edge of the footage, so fade the sides softly */
+.owl-stage.edge-fade video.owl {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+/* Last frame is paused, so add a very slight idle breath */
+.owl-stage.hold video.owl {
+    transform-origin: 260px 1000px;
+    animation: owlBreathe 3s ease-in-out infinite alternate;
+}
+@keyframes owlBreathe { to { transform: scale(1.012) translateY(-2px); } }
+
+/* Soft golden flash that hides the cut from flight to standing pose */
+.cut-flash {
+    position: absolute;
+    inset: -40%;
+    opacity: 0;
+    mix-blend-mode: screen;
+    background: radial-gradient(circle at 50% 52%, #fff3c9 0%, rgba(230,196,123,.4) 32%, transparent 62%);
+}
+.cut-flash.pop { animation: flashPop .9s ease-out; }
+@keyframes flashPop { 0% { opacity: 0; } 25% { opacity: .95; } 100% { opacity: 0; } }
+
+/* 3. Rolled parchment held in the beak (positions are video pixels) */
+.beak-scroll {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 150px;
+    height: 34px;
+    margin: -17px 0 0 -75px;
+    opacity: 0;
+    transform: translate(345px, 656px) rotate(-3deg);   /* flying beak tip */
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,.65));
+}
+.beak-scroll.shown { opacity: 1; }
+.beak-scroll.stand { transform: translate(258px, 514px) rotate(-9deg); }  /* standing beak tip */
+
+.beak-scroll i, .scroll-fall i { position: absolute; display: block; }
+.sb { inset: 4px 9px; border-radius: 6px;
+      background: linear-gradient(#f6e6bb, #dcc088 55%, #b9935a);
+      box-shadow: inset 0 -4px 6px rgba(138,101,44,.55), inset 0 3px 4px rgba(255,248,224,.7); }
+.sc { top: 0; width: 20px; height: 34px; border-radius: 50%;
+      background: radial-gradient(circle, #c9a463 0 16%, #e9d39d 18% 36%, #b8924f 38% 58%, #e2c78c 60%);
+      box-shadow: inset 0 0 4px rgba(91,61,26,.8); }
+.sc.l { left: 0; } .sc.r { right: 0; }
+.rb { left: 50%; top: 2px; width: 13px; height: 30px; margin-left: -6px;
+      background: linear-gradient(90deg, #5e101c, #a02a38, #5e101c); }
+.sl { left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #c4454e, #68121f 75%);
+      box-shadow: 0 2px 4px rgba(0,0,0,.55), 0 0 10px rgba(230,196,123,.35); }
+
+/* Scroll after it leaves the beak (screen pixels, animated by JS) */
+.scroll-fall {
+    position: fixed;
+    z-index: 120;
+    width: 150px;
+    height: 34px;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 10px rgba(0,0,0,.6));
+}
+
+/* 4. Wax seal glows once the invitation is ready */
+.welcome-screen.arrival-finished .seal { animation: sealGlow 2.4s ease-in-out infinite alternate; }
+@keyframes sealGlow {
+    from { box-shadow: 0 5px 12px #0006, 0 0 8px rgba(230,196,123,.3); }
+    to   { box-shadow: 0 5px 12px #0006, 0 0 26px 6px rgba(243,207,122,.8); }
+}
+
+/* 5. Skip button */
+.skip-intro {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    z-index: 110;
+    transform: translateX(-50%);
+    padding: 9px 20px;
+    border: 1px solid rgba(230,196,123,.4);
+    border-radius: 3px;
+    color: var(--gold);
+    background: rgba(8,13,25,.55);
+    font-family: var(--serif-display);
+    font-size: 10px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .6s ease, visibility .6s ease;
+}
+.skip-intro.show { opacity: .75; visibility: visible; }
+.skip-intro:hover { opacity: 1; }
